@@ -93,7 +93,7 @@ export const OutilLayout = ({ children, lang: langProp }: { children: ReactNode;
   const autre = autreLangue(pathname);
 
   return (
-    <div className="min-h-screen bg-neutral-950 print:bg-white text-neutral-300 overflow-x-hidden">
+    <div className="min-h-screen bg-neutral-950 print:bg-white text-neutral-300 overflow-x-clip">
       <header className="relative border-b border-neutral-800 print:hidden">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
           <Link to={ACCUEIL[lang]} className="flex items-center gap-2.5 whitespace-nowrap">
@@ -345,10 +345,11 @@ export const Bouton = ({
     onClick={onClick}
     disabled={disabled}
     className={cn(
-      "h-11 px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-40 disabled:cursor-not-allowed",
+      // Désactivé : couleurs éteintes mais lisibles (opacity-40 donnait un contraste de 2,5 au bouton principal).
+      "h-11 px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed",
       secondaire
-        ? "border border-neutral-700 text-neutral-200 hover:border-neutral-500"
-        : "bg-sky-400 text-neutral-950 hover:bg-sky-300"
+        ? "border border-neutral-700 text-neutral-200 hover:border-neutral-500 disabled:border-neutral-800 disabled:text-neutral-400"
+        : "bg-sky-400 text-neutral-950 hover:bg-sky-300 disabled:bg-neutral-800 disabled:text-neutral-300"
     )}
   >
     {children}

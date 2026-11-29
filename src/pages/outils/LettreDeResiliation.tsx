@@ -294,7 +294,7 @@ const LettreDeResiliation = ({ lang = "fr" }: { lang?: Langue }) => {
           </label>
         )}
 
-        <fieldset className="grid gap-4 sm:grid-cols-2 pt-2">
+        <fieldset className="grid gap-4 sm:grid-cols-2 items-end pt-2">
           <legend className="text-white font-medium mb-2">{t.vous}</legend>
           <Champ label={t.nom} value={d.prenomNom} onChange={maj("prenomNom")} autoComplete="name" />
           <Champ label={t.adresse} value={d.adresse} onChange={maj("adresse")} autoComplete="street-address" />
@@ -303,14 +303,14 @@ const LettreDeResiliation = ({ lang = "fr" }: { lang?: Langue }) => {
           {d.type === "telecom" && <Champ label={t.ligne} value={d.ligne} onChange={maj("ligne")} placeholder="06 12 34 56 78" />}
         </fieldset>
 
-        <fieldset className="grid gap-4 sm:grid-cols-2 pt-2">
+        <fieldset className="grid gap-4 sm:grid-cols-2 items-end pt-2">
           <legend className="text-white font-medium mb-2">{t.destinataire}</legend>
           <Champ label={t.organisme} value={d.organisme} onChange={maj("organisme")} placeholder={t.organismeEx} />
           <Champ label={t.adresse} value={d.adresseOrganisme} onChange={maj("adresseOrganisme")} />
           <Champ label={t.cpVille} value={d.codePostalVilleOrganisme} onChange={maj("codePostalVilleOrganisme")} />
         </fieldset>
 
-        <fieldset className="grid gap-4 sm:grid-cols-2 pt-2">
+        <fieldset className="grid gap-4 sm:grid-cols-2 items-end pt-2">
           <legend className="text-white font-medium mb-2">{t.envoi}</legend>
           <label className="block">
             <span className="block text-sm text-neutral-300 mb-1">{t.dateEffet}</span>

@@ -1,5 +1,5 @@
 /** Éléments d'interface communs aux outils PDF : progression, alertes, liste réordonnable, vignettes. */
-import { ReactNode, useEffect, useState } from "react";
+import { Children, isValidElement, ReactNode, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, GripVertical, X } from "lucide-react";
 import { rendrePage, ouvrirPdf } from "@/lib/pdfjs";
 import { cn } from "@/lib/utils";
@@ -207,7 +207,9 @@ export function Segments<V extends string>({
   );
 }
 
-/** Libellé + liste déroulante sombre. */
+/** Libellé + liste déroulante sombre. Le choix affiché se lit en entier (sur 2 lignes au besoin) : le
+ * `<select>` natif coupait « 72 dpi : le plus léger, lecture à l'écra… » à 390 px. Le vrai `<select>`,
+ * transparent, recouvre le libellé : clavier, lecteur d'écran et liste native restent les siens. */
 export const ChoixListe = ({
   label,
   value,
@@ -222,17 +224,25 @@ export const ChoixListe = ({
   children: ReactNode;
   disabled?: boolean;
   aide?: string;
-}) => (
-  <label className="block min-w-0">
-    <span className="block text-sm text-neutral-300 mb-1">{label}</span>
-    <select
-      value={value}
-      disabled={disabled}
-      onChange={(e) => onChange(e.target.value)}
-      className={classeSelect + " disabled:opacity-50"}
-    >
-      {children}
-    </select>
-    {aide && <span className="block text-xs text-neutral-400 mt-1">{aide}</span>}
-  </label>
-);
+}) => {
+  const choisi = Children.toArray(children).find((c) => isValidElement<{ value?: unknown }>(c) && String(c.props.value) === value);
+  return (
+    <label className="block min-w-0">
+      <span className="block text-sm text-neutral-300 mb-1">{label}</span>
+      <span className="relative block rounded-md has-[select:focus-visible]:ring-2 has-[select:focus-visible]:ring-sky-400">
+        <span aria-hidden="true" data-choix className={cn(classeSelect.replace("h-12", "min-h-12"), "flex items-center py-1 leading-tight [overflow-wrap:anywhere]", disabled && "opacity-50")}>
+          {isValidElement<{ children?: ReactNode }>(choisi) ? choisi.props.children : value}
+        </span>
+        <select
+          value={value}
+          disabled={disabled}
+          onChange={(e) => onChange(e.target.value)}
+          className="absolute inset-0 h-full w-full cursor-pointer appearance-none pl-3 pr-10 opacity-0 focus:outline-none disabled:cursor-not-allowed"
+        >
+          {children}
+        </select>
+      </span>
+      {aide && <span className="block text-xs text-neutral-400 mt-1">{aide}</span>}
+    </label>
+  );
+};
