@@ -6,8 +6,9 @@
  * (xhtml:link hreflang fr, en, x-default), dans le même ordre que le menu. La racine (noindex),
  * les pages de compte, /gym et /card/… n'y sont pas.
  *
- * Dates : OUTILS_MAJ (pages-outils) et LAST_UPDATED (accueils) de src/lib/last-updated.ts ; pages
- * légales : la date « Dernière mise à jour » écrite dans leur fichier public/….
+ * Dates : celles de chaque page, tirées de git par scripts/date-maj.mjs (src/data/date-maj.json : outils,
+ * accueils, MyCard ; MASTERFACTORY IV.8.2) ; pages légales : la date « Dernière mise à jour » écrite dans
+ * leur fichier public/….
  *
  * Usage : node scripts/sitemap.mjs [dist]   (appelé par `npm run build`)
  */
@@ -18,15 +19,15 @@ const SITE = 'https://75tools.fr';
 const dist = resolve(process.argv[2] || 'dist');
 const racine = new URL('..', import.meta.url).pathname;
 const registre = await readFile(join(racine, 'src/lib/outils.ts'), 'utf8');
-const maj = await readFile(join(racine, 'src/lib/last-updated.ts'), 'utf8');
-const date = (nom) => maj.match(new RegExp(`${nom} = '(\\d{4}-\\d{2}-\\d{2})'`))[1];
-const OUTILS_MAJ = date('OUTILS_MAJ');
-const ACCUEIL_MAJ = date('LAST_UPDATED');
+const maj = JSON.parse(await readFile(join(racine, 'src/data/date-maj.json'), 'utf8'));
+const ACCUEIL_MAJ = maj.accueil;
 
-// Paires fr / en du registre, dans l'ordre : chaque entrée d'outil porte d'abord fr puis en.
-const hrefs = [...registre.matchAll(/href: "(\/[^"]+\/)"/g)].map((m) => m[1]);
-const paires = [];
-for (let i = 0; i < hrefs.length; i += 2) paires.push({ fr: hrefs[i], en: hrefs[i + 1], lastmod: OUTILS_MAJ });
+// Paires fr / en du registre, dans l'ordre : chaque entrée d'outil porte son id, puis fr, puis en.
+const paires = [...registre.matchAll(/\n    id: "([^"]+)"[\s\S]*?href: "(\/[^"]+\/)"[\s\S]*?href: "(\/[^"]+\/)"/g)].map(([, id, fr, en]) => {
+  if (!maj.outils[id]) throw new Error(`sitemap : pas de date pour l'outil ${id} (scripts/date-maj.mjs)`);
+  return { fr, en, lastmod: maj.outils[id] };
+});
+if (paires.length * 2 !== [...registre.matchAll(/href: "\//g)].length) throw new Error('sitemap : fiches du registre mal lues');
 for (const p of paires) {
   if (p.fr.startsWith('/en/') || !p.en.startsWith('/en/')) throw new Error(`sitemap : paire inattendue ${p.fr} / ${p.en}`);
 }
@@ -51,7 +52,7 @@ const url = (loc, p) => `  <url>\n    <loc>${SITE}${loc}</loc>\n    <lastmod>${p
 
 const blocs = [];
 for (const p of [fixes[0], ...paires, fixes[1], fixes[2]]) blocs.push(url(p.fr, p), url(p.en, p));
-blocs.splice(2, 0, `  <url>\n    <loc>${SITE}/mycard/</loc>\n    <lastmod>${ACCUEIL_MAJ}</lastmod>\n  </url>`);
+blocs.splice(2, 0, `  <url>\n    <loc>${SITE}/mycard/</loc>\n    <lastmod>${maj.mycard}</lastmod>\n  </url>`);
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

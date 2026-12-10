@@ -12,6 +12,8 @@ interface SEOProps {
   alternateLocale?: "fr_FR" | "en_US";
   alternateUrl?: string;
   noindex?: boolean;
+  /** Avec noindex : laisse suivre les liens (racine, RECETTE §13). */
+  follow?: boolean;
   jsonLd?: object | object[];
   publishedTime?: string;
   modifiedTime?: string;
@@ -60,6 +62,7 @@ const SEO = ({
   alternateLocale,
   alternateUrl,
   noindex = false,
+  follow = false,
   jsonLd,
   publishedTime,
   modifiedTime,
@@ -123,12 +126,12 @@ const SEO = ({
 
       {/* Robots */}
       {noindex ? (
-        <meta name="robots" content="noindex, nofollow" />
+        <meta name="robots" content={follow ? "noindex, follow" : "noindex, nofollow"} />
       ) : (
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
       )}
-      <meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow"} />
-      <meta name="bingbot" content={noindex ? "noindex, nofollow" : "index, follow"} />
+      <meta name="googlebot" content={noindex ? (follow ? "noindex, follow" : "noindex, nofollow") : "index, follow"} />
+      <meta name="bingbot" content={noindex ? (follow ? "noindex, follow" : "noindex, nofollow") : "index, follow"} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />

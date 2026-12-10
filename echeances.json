@@ -1,0 +1,5 @@
+[
+  {"page": "/generateur-facture/", "chiffre": "Taux de refinancement BCE en vigueur au 1er janvier 2027 (pénalités de retard = taux + 10 points, défaut 12,40 % ; 2,65 % depuis le 16 septembre 2026). Mêmes valeurs dans /generateur-devis/, /en/invoice-generator/, /en/quote-generator/ (FactureDevisEditeur.tsx, GenerateurFacture.tsx, GenerateurDevis.tsx)", "source": "BCE, https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.MRR_FR.LEV ; règle du semestre : service-public F23211", "relireLe": "2027-01-02"},
+  {"page": "/generateur-facture/", "chiffre": "Passage de la TVA au code des impositions sur les biens et services au 1er janvier 2027 et mention art. 293 B", "source": "BOFiP / impots.gouv.fr", "relireLe": "2027-01-05"},
+  {"page": "/generateur-facture/", "chiffre": "Calendrier de la facture électronique (PME et micro au 1er septembre 2027)", "source": "https://entreprendre.service-public.fr/vosdroits/F31808", "relireLe": "2027-03-01"}
+]

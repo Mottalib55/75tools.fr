@@ -24,6 +24,7 @@ const Racine = () => {
         description="75tools : outils gratuits en ligne (PDF, images, QR codes, documents, calculs) en français et en anglais. Free online tools in French and English."
         url="https://75tools.fr/"
         noindex
+        follow
       />
       <main className="mx-auto max-w-xl px-4 py-24 text-center">
         <h1 className="text-3xl font-semibold text-white">75tools</h1>

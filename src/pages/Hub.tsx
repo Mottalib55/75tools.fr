@@ -4,7 +4,7 @@ import { Zap } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Faq, faqJsonLd, LIENS_SERVICE, QuestionFaq } from "@/components/outils/OutilLayout";
 import { LangueContext, tr } from "@/lib/langue";
-import { LAST_UPDATED, displayDate } from "@/lib/last-updated";
+import { ACCUEIL_MAJ as LAST_UPDATED, displayDate } from "@/lib/last-updated";
 import { CATEGORIES, OUTILS, outilsDe, type Langue } from "@/lib/outils";
 
 /**
@@ -102,16 +102,16 @@ const TEXTES = {
   },
 };
 
-const SOURCES: Record<Langue, { titre: string; editeur: string; url: string }[]> = {
+const SOURCES: Record<Langue, { titre: string; editeur: string; url: string; lu?: string }[]> = {
   fr: [
     { editeur: "Service Public", titre: "Facturation : mentions obligatoires", url: "https://entreprendre.service-public.fr/vosdroits/F31808" },
-    { editeur: "impots.gouv.fr", titre: "Les taux de TVA en vigueur", url: "https://www.impots.gouv.fr/professionnel/questions/quels-sont-les-taux-de-tva-en-vigueur-en-france-et-dans-lunion-europeenne" },
+    { editeur: "economie.gouv.fr", titre: "TVA : quels sont les taux de votre quotidien ?", url: "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien", lu: "10 décembre 2026" },
     { editeur: "CNIL", titre: "Mots de passe : une recommandation pour maîtriser sa sécurité", url: "https://www.cnil.fr/fr/mots-de-passe-une-nouvelle-recommandation-pour-maitriser-sa-securite" },
     { editeur: "Service Public", titre: "Attestation d'hébergement", url: "https://www.service-public.fr/particuliers/vosdroits/R39697" },
   ],
   en: [
     { editeur: "Service Public", titre: "Facturation : mentions obligatoires (invoice mentions)", url: "https://entreprendre.service-public.fr/vosdroits/F31808" },
-    { editeur: "impots.gouv.fr", titre: "Les taux de TVA en vigueur (VAT rates)", url: "https://www.impots.gouv.fr/professionnel/questions/quels-sont-les-taux-de-tva-en-vigueur-en-france-et-dans-lunion-europeenne" },
+    { editeur: "economie.gouv.fr", titre: "TVA : quels sont les taux de votre quotidien ? (VAT rates)", url: "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien", lu: "10 December 2026" },
     { editeur: "CNIL", titre: "Mots de passe (password guidance)", url: "https://www.cnil.fr/fr/mots-de-passe-une-nouvelle-recommandation-pour-maitriser-sa-securite" },
     { editeur: "Service Public", titre: "Attestation d'hébergement (proof of accommodation)", url: "https://www.service-public.fr/particuliers/vosdroits/R39697" },
   ],
@@ -256,7 +256,7 @@ const Hub = ({ lang }: { lang: Langue }) => {
                   <a href={s.url} rel="noopener nofollow" target="_blank" className="text-sky-300 underline underline-offset-4">
                     {s.titre}
                   </a>
-                  {tr(lang, ", page lue le 27 octobre 2026.", ", page read on 27 October 2026.")}
+                  {tr(lang, ", page lue le ", ", page read on ")}{s.lu ?? tr(lang, "27 octobre 2026", "27 October 2026")}.
                 </li>
               ))}
             </ul>

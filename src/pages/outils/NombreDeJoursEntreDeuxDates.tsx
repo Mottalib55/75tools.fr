@@ -383,7 +383,8 @@ const BlocAjout = () => {
 
 const feries2026_2027 = (lang: Langue) => {
   const [a, b] = [2026, 2027].map((x) => joursFeries(x, false, lang));
-  return a.map((f, i) => [f.nom, dateLongue(f.n, true, lang), dateLongue(b[i].n, true, lang)]);
+  // apparier par nom : l'ordre par date change d'une année à l'autre (Ascension avant ou après le 8 mai)
+  return a.map((f) => [f.nom, dateLongue(f.n, true, lang), dateLongue(b.find((g) => g.nom === f.nom)!.n, true, lang)]);
 };
 
 const NombreDeJoursEntreDeuxDates = ({ lang = "fr" }: { lang?: Langue }) => {

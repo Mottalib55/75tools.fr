@@ -13,7 +13,7 @@ import {
 } from "@/components/outils/OutilLayout";
 import { ACCUEIL, CATEGORIES, outilParId, type Langue } from "@/lib/outils";
 import { LangueContext, useLangue, tr } from "@/lib/langue";
-import { OUTILS_MAJ, displayDate } from "@/lib/last-updated";
+import { majOutil, displayDate } from "@/lib/last-updated";
 import { cn } from "@/lib/utils";
 
 const SITE = "https://75tools.fr";
@@ -52,6 +52,7 @@ export const PageOutil = ({
   const o = outilParId(id);
   if (!o) throw new Error(`PageOutil : « ${id} » absent de src/lib/outils.ts`);
   const f = o[lang];
+  const maj = majOutil(id);
   const url = `${SITE}${f.href}`;
   const categorie = CATEGORIES.find((c) => c.id === o.categorie)!;
   const inLanguage = lang === "en" ? "en-GB" : "fr-FR";
@@ -94,7 +95,7 @@ export const PageOutil = ({
               url,
               name: f.titre,
               inLanguage,
-              dateModified: OUTILS_MAJ,
+              dateModified: maj,
               isPartOf: { "@type": "WebSite", name: "75tools", url: `${SITE}/` },
               author: { "@id": `${SITE}/#organisation` },
               publisher: { "@id": `${SITE}/#organisation` },
@@ -141,7 +142,7 @@ export const PageOutil = ({
               {tr(lang, "notre méthode", "our method")}
             </a>
             {"). "}
-            {tr(lang, "Mis à jour le", "Updated on")} <time dateTime={OUTILS_MAJ}>{displayDate(OUTILS_MAJ, lang)}</time>.
+            {tr(lang, "Mis à jour le", "Updated on")} <time dateTime={maj}>{displayDate(maj, lang)}</time>.
           </p>
           <p>
             {tr(

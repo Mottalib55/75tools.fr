@@ -4,7 +4,6 @@ import { Menu, X, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ACCUEIL, CATEGORIES, OUTILS, autreLangue, categorieDe, langueDe, outilsDe, type Langue } from "@/lib/outils";
 import { useLangue, tr } from "@/lib/langue";
-import { OUTILS_MAJ, displayDate } from "@/lib/last-updated";
 
 /**
  * Gabarit commun des pages-outils, en français et en anglais. La liste des outils, leurs catégories
@@ -148,9 +147,6 @@ export const OutilLayout = ({ children, lang: langProp }: { children: ReactNode;
             ))}
           </div>
           <div className="mt-10 text-neutral-400 space-y-2">
-            <p>
-              {tr(lang, "Pages mises à jour le", "Pages updated on")} <time dateTime={OUTILS_MAJ}>{displayDate(OUTILS_MAJ, lang)}</time>.
-            </p>
             <p>
               {tr(
                 lang,
