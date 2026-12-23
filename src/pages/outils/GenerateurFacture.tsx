@@ -3,6 +3,7 @@ import { PageOutil } from "@/components/outils/PageOutil";
 import { Section, QuestionFaq, Source } from "@/components/outils/OutilLayout";
 import { FactureDevisEditeur, ExempleFactureDevis } from "@/components/outils/FactureDevisEditeur";
 import type { Langue } from "@/lib/langue";
+import { PENALITES, PENALITES_EN } from "@/lib/facture-devis";
 
 /** Exemple prérempli : la facture reste rédigée en français dans les deux langues (document français). */
 const EXEMPLE: ExempleFactureDevis = {
@@ -184,8 +185,8 @@ const ContenuFr = () => (
           paiement anticipé : néant ».
         </li>
         <li>
-          <strong>Pénalités de retard</strong> : elles sont dues sans rappel. Le taux proposé, 12,40 %, correspond au
-          taux de refinancement de la BCE au 1er juillet 2026 (2,40 %) majoré de 10 points ; il ne peut pas être
+          <strong>Pénalités de retard</strong> : elles sont dues sans rappel. Le taux proposé, {PENALITES.taux} %, correspond au
+          taux de refinancement de la BCE au {PENALITES.date} ({PENALITES.bce} %) majoré de 10 points ; il ne peut pas être
           inférieur à trois fois le taux d'intérêt légal.
         </li>
         <li>
@@ -305,8 +306,8 @@ const ContenuEn = () => (
         their professional insurance: insurer and geographical cover.
       </p>
       <p>
-        Late-payment penalties are due without any reminder. The default rate, 12.40%, is the European Central Bank
-        refinancing rate on 1 July 2026 (2.40%) plus 10 points; it may not be lower than three times the French
+        Late-payment penalties are due without any reminder. The default rate, {PENALITES_EN.taux}%, is the European Central Bank
+        refinancing rate on {PENALITES.dateEn} ({PENALITES_EN.bce}%) plus 10 points; it may not be lower than three times the French
         legal interest rate. When there is no early-payment discount, the invoice still has to say so: an empty field
         prints « Escompte pour paiement anticipé : néant ». The EU VAT number is not required on an invoice of €150
         or less before VAT. Missing mentions can cost up to €75,000 for an individual and €375,000 for a company

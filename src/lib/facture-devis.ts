@@ -5,6 +5,17 @@
 import { PDFDocument, PDFFont, PDFPage, StandardFonts, rgb } from "pdf-lib";
 import type { Langue } from "@/lib/langue";
 
+/**
+ * Pénalités de retard proposées : taux de refinancement de la BCE en vigueur au premier jour du semestre
+ * + 10 points (C. com. art. L441-10). 2,40 % au 1er juillet 2026 ; 2,90 % depuis le 23 décembre 2026, donc au
+ * 1er janvier 2027 (ecb.europa.eu, lu le 2026-12-23). Bascule à la date du lecteur.
+ */
+export const PENALITES = new Date() >= new Date(2027, 0, 1)
+  ? { taux: "12,90", bce: "2,90", date: "1er janvier 2027", dateEn: "1 January 2027" }
+  : { taux: "12,40", bce: "2,40", date: "1er juillet 2026", dateEn: "1 July 2026" };
+const enPoint = (s: string) => s.replace(",", ".");
+export const PENALITES_EN = { taux: enPoint(PENALITES.taux), bce: enPoint(PENALITES.bce) };
+
 export type TypeDocument = "facture" | "devis";
 export type FormeEmetteur = "micro" | "ei" | "societe";
 export type TypeClient = "particulier" | "pro";
